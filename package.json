@@ -2,6 +2,7 @@
   "name": "berrybell-creamery",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Parfait Builder for Berrybell Creamery: MERN (MongoDB, Express, React, Node)",
   "workspaces": [
     "shared",
