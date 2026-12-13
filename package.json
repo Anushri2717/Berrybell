@@ -1,0 +1,27 @@
+{
+  "name": "berrybell-creamery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Parfait Builder for Berrybell Creamery: MERN (MongoDB, Express, React, Node)",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "clips": "node scripts/make-clips.mjs",
+    "test": "npm test -w shared && npm test -w server",
+    "test:e2e": "playwright test -c e2e/playwright.config.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^9.1.0",
+    "ffmpeg-static": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

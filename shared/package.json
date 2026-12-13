@@ -1,0 +1,10 @@
+{
+  "name": "@berrybell/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./recipe.js",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}

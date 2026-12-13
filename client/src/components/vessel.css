@@ -1,0 +1,36 @@
+/* Drawn glass (Vessel.jsx). Everything animates transform, opacity or stroke offset only. */
+.vs{display:block;width:100%;height:100%;overflow:visible}
+
+/* a layer rises from behind the one below it */
+.vs-layer.pour{animation:vs-rise calc(var(--pd) * .78) cubic-bezier(.22,1,.36,1) calc(var(--pd) * .14) both}
+@keyframes vs-rise{from{transform:translateY(var(--rise))}to{transform:none}}
+.vs-slosh{animation:vs-slosh var(--pd) cubic-bezier(.45,0,.55,1) both}
+@keyframes vs-slosh{0%{transform:translateX(-12px)}25%{transform:translateX(9px)}50%{transform:translateX(-5px)}75%{transform:translateX(2px)}100%{transform:none}}
+
+/* stream draws down from the top, then drains away */
+.vs-stream{stroke-dasharray:1000 1000;animation:vs-stream var(--pd) cubic-bezier(.22,1,.36,1) both}
+@keyframes vs-stream{
+  0%{stroke-dashoffset:1000;opacity:1}
+  22%{stroke-dashoffset:0}
+  74%{stroke-dashoffset:0;opacity:1}
+  100%{stroke-dashoffset:-1000;opacity:.6}
+}
+
+/* toppings drop in, each on its own beat */
+.vs-scatter.pour .vs-piece{animation:vs-drop var(--dr) cubic-bezier(.22,1,.36,1) var(--dl) both}
+@keyframes vs-drop{from{transform:translateY(-190px) rotate(var(--r0,0deg));opacity:0}30%{opacity:1}to{opacity:1}}
+
+/* blends and drips between layers settle in once the upper layer has landed */
+.vs-blend{animation:vs-fade .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes vs-fade{from{opacity:0}to{opacity:1}}
+
+/* the straw slides in and the mint drops on once the build is finished */
+.vs-straw{animation:vs-straw .9s cubic-bezier(.22,1,.36,1) .2s both}
+@keyframes vs-straw{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+.vs-garnish > *{animation:vs-mint .8s cubic-bezier(.22,1,.36,1) .5s both}
+@keyframes vs-mint{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+
+@media (prefers-reduced-motion: reduce){
+  .vs-layer.pour,.vs-slosh,.vs-stream,.vs-scatter.pour .vs-piece,.vs-straw,.vs-blend,.vs-garnish > *{animation:none}
+  .vs-stream{opacity:0}
+}
